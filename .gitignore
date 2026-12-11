@@ -16,6 +16,8 @@
 .DS_Store
 .sass-cache/
 .vagrant/
+__pycache__/
+venv/
 /dist/
 /docs/_build/
 /env/
