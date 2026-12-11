@@ -19,18 +19,10 @@ services:
       - "8000:8000"
     depends_on:
       - db
-    environment:
-      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY}
-      DEBUG: ${DEBUG}
-      DJANGO_LOGLEVEL: ${DJANGO_LOGLEVEL}
-      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS}
-      DATABASE_ENGINE: ${DB_ENGINE}
-      DATABASE_NAME: ${DB_NAME}
-      DATABASE_USERNAME: ${DB_USER}
-      DATABASE_PASSWORD: ${DB_PASSWORD}
-      DATABASE_HOST: ${DB_HOST}
-      DATABASE_PORT: ${DB_PORT}
     env_file:
       - .env
+    volumes:
+      - .:/app
+
 volumes:
   postgres_data:

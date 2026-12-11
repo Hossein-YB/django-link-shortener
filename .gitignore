@@ -18,6 +18,7 @@
 .vagrant/
 __pycache__/
 venv/
+.env
 /dist/
 /docs/_build/
 /env/
