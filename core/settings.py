@@ -37,6 +37,11 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    # own apps
+    'account.apps.AccountConfig',
+    'shortener.apps.ShortenerConfig',
+
 ]
 
 MIDDLEWARE = [
@@ -75,12 +80,12 @@ WSGI_APPLICATION = 'core.wsgi.application'
 DATABASES = {
     'default':
     {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'ENGINE': f'django.db.backends.{config("DB_ENGINE")}',
         'NAME': config('DB_NAME'),
         'USER': config('DB_USER'),
         'PASSWORD': config('DB_PASSWORD'),
         'HOST': config('DB_HOST'),
-        'PORT': '',
+        'PORT': config('DB_PORT'),
     }
 }
 
@@ -125,3 +130,6 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# user and accounts 
+AUTH_USER_MODEL = "account.CustomUser"
