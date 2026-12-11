@@ -1,8 +1,11 @@
 from django.db import models
 from django.conf import settings
 from shortener.helpers import create_link_code
-    
+from typing import List, Optional
+
+
 SHORT_CODE_NUMBER = 8
+
 
 class ShortLink(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True)
@@ -28,6 +31,12 @@ class ShortLink(models.Model):
             raise ValueError("orginal_livk can not be empty")
         link = cls.objects.create(user=user, orginal_link=orginal_link,)
         return link
+
+    @classmethod
+    def get_last_links(cls) -> List["ShortLink"]:
+        recent_links = cls.objects.all().order_by("-created_at")
+        return recent_links
+
 
     def __str__(self,):
         return f"{self.short_code} -> {self.orginal_link}"
