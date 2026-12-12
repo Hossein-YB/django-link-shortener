@@ -18,8 +18,8 @@ def home_page(request):
             link.save()
         return redirect("home_page")
 
-def redirect_viwe(request, code: str):
-    link = ShortLink.get_link(code)
+def redirect_viwe(request, short_code: str):
+    link = ShortLink.get_link(short_code)
     if not link:
         return redirect("home_page")
     link.update_count()

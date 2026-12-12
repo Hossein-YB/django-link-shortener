@@ -34,8 +34,8 @@ class ShortLink(models.Model):
         return link
 
     @classmethod
-    def get_last_links(cls, limit: int = 5) -> List["ShortLink"]:
-        recent_links = cls.objects.filter(is_active=True).all().order_by("-created_at")
+    def get_last_links(cls, limit: int = 5, is_active=True) -> List["ShortLink"]:
+        recent_links = cls.objects.filter(is_active=is_active).all().order_by("-created_at")
         return recent_links[:limit]
 
     @classmethod
@@ -48,10 +48,10 @@ class ShortLink(models.Model):
             return False
         
     @classmethod
-    def get_link(cls, short_code: str) -> Optional["ShortLink"]:
+    def get_link(cls, short_code: str, is_active=True) -> Optional["ShortLink"]:
         try:
-            link = cls.objects.get(short_code=short_code)
-            return ShortLink
+            link = cls.objects.get(short_code=short_code, is_active=is_active)
+            return link
         except cls.DoesNotExist:
             return None
 
