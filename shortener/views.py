@@ -1,18 +1,27 @@
-from django.http import HttpResponse
-from django.shortcuts import render
+from django.http import HttpResponse 
+from django.shortcuts import redirect, render
 from .models import ShortLink
+from .forms import ShortLinkForm
 
 
-def home_page(requsets):
-    if requsets.method == "GET":
-        t = ShortLink.get_last_links()
-        x = ""
-        for i in t[:5]:
-            x += f"<br>{i.short_code}"
-            x += f"<br>{i.orginal_link}"
-            x += f"<br>{i.click_count}"
-            x += f"<br>{i.created_at}<br><br>"
-        return HttpResponse(x)
-    if requsets.method == "POST":
-        return HttpResponse()
+def home_page(request):
+    if request.method == "GET":
+        urls = ShortLink.get_last_links()
+        form = ShortLinkForm()
+        return render(request, template_name="shortner/index.html", context={"page_title": "homepage" ,"urls": urls, "form": form})
+    if request.method == "POST":
+        form = ShortLinkForm(request.POST)
+        if form.is_valid():
+            link = form.save(commit=False)
+            if request.user.is_authenticated:
+                link.user = request.user
+            link.save()
+        return redirect("home_page")
+
+def redirect_viwe(request, code: str):
+    link = ShortLink.get_link(code)
+    if not link:
+        return redirect("home_page")
+    link.update_count()
+    return redirect(link.original_link, status_code = 302)
     
