@@ -16,7 +16,12 @@ def home_page(request):
             if request.user.is_authenticated:
                 link.user = request.user
             link.save()
-        return redirect("home_page")
+            return redirect("home_page")
+        else:
+            form = ShortLinkForm(request.POST)
+            urls = ShortLink.get_last_links()
+            return render(request, template_name="shortner/index.html", context={"page_title": "homepage" ,"urls": urls, "form": form})
+
 
 def redirect_viwe(request, short_code: str):
     link = ShortLink.get_link(short_code)

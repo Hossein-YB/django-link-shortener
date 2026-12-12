@@ -30,7 +30,7 @@ class ShortLink(models.Model):
     def insert_link(cls, user: int, original_link: str) -> "ShortLink":
         if not original_link:
             raise ValueError("orginal_livk can not be empty")
-        link = cls.objects.create(user=user, orginal_link=original_link,)
+        link = cls.objects.create(user=user, original_link=original_link,)
         return link
 
     @classmethod
@@ -44,6 +44,7 @@ class ShortLink(models.Model):
             link = cls.objects.get(short_code=short_code)
             link.is_active = False
             link.save()
+            return True
         except cls.DoesNotExist:
             return False
         
@@ -56,8 +57,7 @@ class ShortLink(models.Model):
             return None
 
     def update_count(self):
-        self.click_count = models.F('click_count') + 1
-        self.save()
+        self.save(update_fields=['click_count'])
         
     def __str__(self,):
         return f"{self.short_code} -> {self.original_link}"
