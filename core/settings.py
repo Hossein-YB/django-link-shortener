@@ -71,7 +71,17 @@ TEMPLATES = [
     },
 ]
 
+
+# static files settings
 WSGI_APPLICATION = 'core.wsgi.application'
+
+STATIC_URL = "/static/"
+
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 
 # Database
