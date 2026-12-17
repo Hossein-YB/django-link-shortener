@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "parastoo";
+  src: url("../fonts/Parastoo.woff2") format("woff2"),
+       url("../fonts/Parastoo.woff") format("woff"),
+       url("../fonts/Parastoo.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "gandom";
+  src: url("../fonts/Gandom.woff2") format("woff2"),
+       url("../fonts/Gandom.woff") format("woff"),
+       url("../fonts/Gandom.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-black: #000000;
+  --color-prussian-blue: #14213d;
+  --color-orange: #fca311;
+  --color-alabaster-grey: #e5e5e5;
+  --color-white: #ffffff;
+
+  --font-sans: "gandom", "parastoo", system-ui, sans-serif;
+  --font-parastoo: "parastoo", "gandom", system-ui, sans-serif;
+}

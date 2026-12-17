@@ -23,10 +23,10 @@ def home_page(request):
             return render(request, template_name="shortner/index.html", context={"page_title": "homepage" ,"urls": urls, "form": form})
 
 
-def redirect_viwe(request, short_code: str):
+def redirect_view(request, short_code: str):
     link = ShortLink.get_link(short_code)
     if not link:
         return redirect("home_page")
-    link.update_count()
-    return redirect(link.original_link, status_code = 302)
+    ShortLink.update_count(short_code)
+    return redirect(link.original_link, status_code=302)
     

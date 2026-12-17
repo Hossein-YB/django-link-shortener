@@ -1,36 +1,90 @@
 {% extends "base.html" %}
-
+{% load static %}
 {% block title %}{{ page_title }}{% endblock title %}
 
 {% block main %}
 
-  <div class="section-title">Last URLs</div>
+  <section class="bg-white rounded-2xl border border-alabaster-grey shadow-sm p-6 sm:p-8">
+    <div class="mb-6">
+      <h1 class="font-parastoo text-2xl sm:text-3xl font-bold text-prussian-blue">
+        Shorten your long links
+      </h1>
+      <p class="text-sm text-prussian-blue/65 mt-1">
+        Paste your URL below to generate a fast, trackable short link.
+      </p>
+    </div>
 
-  <div class="flex flex-col gap-10">
-    <div class="flex wrap gap-10">
+    <form action="{% url 'home_page' %}" method="post" class="space-y-3">
+      {% csrf_token %}
+      <div class="flex flex-col sm:flex-row gap-3">
+        {{ form.original_link }}
+        <button
+          type="submit"
+          class="bg-orange hover:bg-orange/90 active:scale-[0.98] text-prussian-blue font-semibold px-6 py-3 rounded-xl transition cursor-pointer shrink-0 shadow-xs"
+        >
+          Shorten Link
+        </button>
+      </div>
+      {% if form.original_link.errors %}
+        <p class="text-sm text-red-600">{{ form.original_link.errors.0 }}</p>
+      {% endif %}
+    </form>
+  </section>
+
+  <section class="mt-10">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="font-parastoo text-lg font-bold text-prussian-blue">Last URLs</h2>
+      <span class="text-xs font-medium text-prussian-blue/60">{{ urls|length }} links</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
       {% for url in urls %}
-        <div class="card">
-          <h6 class="code" data-url="{{ request.scheme }}://{{ request.get_host }}/{{ url.short_code }}">
-            {{ request.scheme }}://{{ request.get_host }}/{{ url.short_code }}
-          </h6>
-          <h6>
-            <a href='{{ url.original_link }}'>see → original_link</a>
-          </h6>
-          <h6 class="meta">Clicks: {{ url.click_count }}</h6>
-          <h6 class="meta">{{ url.created_at }}</h6>
+        <div class="bg-white rounded-xl border border-alabaster-grey p-5 hover:shadow-md hover:border-orange transition flex flex-col justify-between gap-4">
+          <div class="space-y-2 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <a
+                href="{% url 'redirect_view' url.short_code %}"
+                target="_blank"
+                class="text-sm font-semibold text-prussian-blue hover:text-orange truncate transition"
+              >
+                {{ request.scheme }}://{{ request.get_host }}/{{ url.short_code }}
+              </a>
+
+              <button
+                type="button"
+                onclick="copyShortUrl(this)"
+                data-url="{{ request.scheme }}://{{ request.get_host }}/{{ url.short_code }}"
+                class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold bg-alabaster-grey/50 hover:bg-orange text-prussian-blue transition cursor-pointer"
+              >
+                Copy
+              </button>
+            </div>
+
+            <a
+              href="{{ url.original_link }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block text-xs text-prussian-blue/60 hover:text-orange truncate transition"
+            >
+              {{ url.original_link }}
+            </a>
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-alabaster-grey/70 text-xs text-prussian-blue/70">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-orange/15 text-prussian-blue font-semibold">
+              Clicks: {{ url.click_count }}
+            </span>
+            <span>{{ url.created_at|date:"Y-m-d" }}</span>
+          </div>
         </div>
       {% empty %}
-        <p class="empty">No links yet. Create your first one below 👇</p>
+        <div class="col-span-full bg-white border-2 border-dashed border-alabaster-grey rounded-xl p-10 text-center text-prussian-blue/60">
+          No links yet. Create your first one above.
+        </div>
       {% endfor %}
     </div>
-
-    <div class="form-box">
-      <form action="{% url 'home_page' %}" method="post" class="flex-col gap-10">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit" class="btn">short this link</button>
-      </form>
-    </div>
-  </div>
-
+  </section>
+  {% block scripts %}
+    <script type="text/javascript" src="{% static 'js/copy_link.js' %}"></script>
+  {% endblock scripts %}
 {% endblock main %}

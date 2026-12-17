@@ -4,24 +4,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{% block title %}{% endblock title %}</title>
+    <title>{% block title %}URL Shortener{% endblock title %}</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
   </head>
-  <body>
-    <div class="site-header">
-      <div class="container flex">
-        <h1>URL Shortener</h1>
-      </div>
-    </div>
+  <body class="min-h-screen flex flex-col bg-alabaster-grey/35 text-prussian-blue antialiased">
 
-    <div class="container">
+    <header class="sticky top-0 z-50 bg-prussian-blue text-white border-b border-white/10 shadow-sm">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <a href="{% url 'home_page' %}" class="font-parastoo text-xl font-bold tracking-tight flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-orange inline-block"></span>
+          <span>URL <span class="text-orange">Shortener</span></span>
+        </a>
+        <nav class="flex items-center gap-4 text-sm font-medium text-alabaster-grey">
+          <a href="{% url 'home_page' %}" class="hover:text-orange transition">Home</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10">
       {% block main %}{% endblock main %}
-    </div>
+    </main>
 
-    <div class="site-footer">
-      <div class="container flex">
-        <h1>footer</h1>
+    <footer class="bg-prussian-blue text-alabaster-grey border-t border-white/10 mt-auto">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 text-center text-sm">
+        URL Shortener &copy; 2026
       </div>
-    </div>
+    </footer>
+    {% block scripts %} {% endblock scripts%}
   </body>
 </html>

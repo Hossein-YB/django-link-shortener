@@ -56,8 +56,9 @@ class ShortLink(models.Model):
         except cls.DoesNotExist:
             return None
 
-    def update_count(self):
-        self.save(update_fields=['click_count'])
+    @classmethod
+    def update_count(cls, short_code):
+        cls.objects.filter(short_code=short_code).update(click_count=models.F("click_count") + 1)
         
     def __str__(self,):
         return f"{self.short_code} -> {self.original_link}"
